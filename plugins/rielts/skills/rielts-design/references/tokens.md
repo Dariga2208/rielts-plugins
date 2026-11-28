@@ -106,6 +106,7 @@ frame.setExplicitVariableModeForCollection(platform, platform.modes.find(m => m.
 | size/control-m | `562c7dfc4abe6c13e49a996a80b286b218066b02` | 44 | 40 | WIDTH_HEIGHT |
 | size/control-l | `dde5da85a32f18168007db7aac0602d0a73190c4` | 52 | 64 | WIDTH_HEIGHT |
 | layout/margin | `e1dcc1756e46853fb50bbbc637733afe520c2322` | 16 | 64 | GAP — боковой отступ экрана |
+| layout/tab-bar | `0e966b7ba2a6aaa161059e0dff71aea328e12284` | 72 | 0 | WIDTH_HEIGHT — высота `tab-bar-offset` под закреплённым Tab bar |
 | layout/content-max | `4b5d25a98e7c41c860486ac9c90bc3bc08335606` | 343 | 560 | WIDTH_HEIGHT — колонка форм/онбординга |
 | type/h1/size · line | `17be3e9f19fa11af64774259de53c772b300e21f` · `57e660b5a69a442629822d9a9a20a4cb6a9f8321` | 32 / 40 | 52 / 60 | FONT_SIZE · LINE_HEIGHT |
 | type/h2/size · line | `ceaed3447d1883ca1894e41a8bdd54385654fe06` · `06a0648b0b692a29fe4b65e8e0a6eb0d817facf3` | 28 / 36 | 36 / 44 | FONT_SIZE · LINE_HEIGHT |

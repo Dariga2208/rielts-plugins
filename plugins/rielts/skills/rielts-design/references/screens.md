@@ -5,18 +5,28 @@
 
 ## Каркас экрана
 
+Все экраны одной платформы — **одного размера**: Mobile 375 × 812, Desktop 1440 × 1024. Длинный контент не растягивает фрейм, а прокручивается.
+
 ```
-root (auto layout vertical, gap 0, fill surface/page, clip, мода Platform)
-  Mobile: width 375, min-height 812, height Hug
-  Desktop: width 1440, min-height 1024, height Hug
-├─ decor (эллипсы decor/*, Absolute, в углах; 260 сверху-справа, 200 снизу-слева)
-├─ header        Header (Guest/Member) | Onboarding header | своя панель теста
-├─ content       vertical, padding-x layout/margin, top space/24, bottom space/32, gap space/24, Hug
-├─ spacer        пустой фрейм, Fill по ширине, layoutGrow 1 — создавать ПОСЛЕ наполнения content
-└─ tab-bar       Tab bar (только Mobile + Member)
+root (auto layout vertical, gap 0, fill surface/page, мода Platform,
+      размер FIXED 375×812 / 1440×1024, clipsContent = true, overflowDirection = 'VERTICAL')
+├─ decor            эллипсы decor/*, Absolute, в углах (260 сверху-справа; 200 снизу-слева, y = 812 − 120)
+├─ header           Header (Guest/Member) | Onboarding header | своя панель теста
+├─ content          vertical, padding-x layout/margin, top space/24, bottom space/32, gap space/24, Hug
+├─ tab-bar-offset   только при Tab bar: пустой фрейм, Fill по ширине, height ← layout/tab-bar (72)
+└─ tab-bar          только Mobile + Member: ПОСЛЕДНИЙ ребёнок, Absolute, x 0, y = 812 − высота,
+                    constraints {horizontal:'STRETCH', vertical:'MAX'}, root.numberOfFixedChildren = 1
 ```
 
-Подвох: если spacer создать до наполнения content, корневой фрейм не вырастет выше min-height и низ обрежется. Ставь spacer последним шагом.
+Tab bar всегда прибит к нижнему краю экрана (fixed при скролле в прототипе), а не стоит в конце контента. `tab-bar-offset` нужен, чтобы последний блок прокручивался выше Tab bar, а не прятался под ним.
+
+```js
+const tab = /* инстанс Tab bar */; root.appendChild(tab);
+tab.layoutPositioning = 'ABSOLUTE'; tab.x = 0; tab.y = 812 - tab.height; tab.resize(375, tab.height);
+tab.constraints = { horizontal: 'STRETCH', vertical: 'MAX' };
+root.numberOfFixedChildren = 1;            // последний ребёнок = закреплён при скролле
+root.primaryAxisSizingMode = 'FIXED'; root.resize(375, 812); root.overflowDirection = 'VERTICAL';
+```
 
 Блок-карточка внутри content (не компонент — контейнер): auto layout vertical, padding space/20, gap space/12 (или space/4 для списков), radius/xl, fill surface/card, stroke border/default · stroke/strong. Тоны: surface/selected (акцент), surface/highlight (совет/рекомендация), status/error-bg (алерт, без рамки), surface/subtle (шапка профиля).
 

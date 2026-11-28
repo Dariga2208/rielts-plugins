@@ -1,6 +1,6 @@
 ---
 name: rielts-design
-description: "v1.0.1 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency. Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен."
+description: "v1.0.2 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency. Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен."
 ---
 
 # Дизайн-система Rielts — как собирать макеты
@@ -83,13 +83,13 @@ description: "v1.0.1 — Сборка макетов в Figma на дизайн-
 
 ## Сборка экрана
 
-Каркас, порядок слоёв и подвох со spacer — в [references/screens.md](references/screens.md). Коротко:
+Каркас, порядок слоёв и закрепление Tab bar — в [references/screens.md](references/screens.md). Коротко:
 
-1. Корневой фрейм: auto layout vertical, fill `surface/page`, мода Platform, ширина 375 или 1440, min-height 812 / 1024, высота Hug.
+1. Корневой фрейм: auto layout vertical, fill `surface/page`, мода Platform. **Размер фиксированный и одинаковый для всех экранов**: 375 × 812 (Mobile) или 1440 × 1024 (Desktop), clip content, `overflowDirection='VERTICAL'` — длинный контент прокручивается, фрейм не растёт.
 2. Шапка: Header / Onboarding header (или своя панель на экране теста).
 3. `content`: padding-x `layout/margin`, gap space/24, Heading первым.
 4. Блоки: компоненты; группирующая карточка — фрейм на токенах (surface/card + border/default + radius/xl + space/20).
-5. Mobile + Member: spacer (Fill, grow 1) → Tab bar последним.
+5. Mobile + Member: после content — пустой `tab-bar-offset` (height ← `layout/tab-bar`), затем **Tab bar прибит к низу экрана**: последний ребёнок, Absolute, `y = 812 − высота`, constraints bottom + stretch, `numberOfFixedChildren = 1`. Не ставить Tab bar просто в конец потока — он уедет вниз за длинным контентом.
 6. Декор: 1–2 эллипса `decor/*`, Absolute, в углах, не перекрывать контент.
 
 ### Адаптация desktop → mobile
