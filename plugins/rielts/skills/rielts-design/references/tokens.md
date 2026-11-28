@@ -2,15 +2,23 @@
 
 Файл **Rielts**, fileKey `eqGHSfkpjFV5dH2n0bqiGF`.
 
+Ключи — только в **других** файлах. В самом файле Rielts бери локальные: `getLocalVariablesAsync()` + поиск по имени, иначе появятся удалённые дубли.
+
 ```js
-// импорт из библиотеки по ключу
+// ДРУГОЙ файл: импорт из библиотеки по ключу
 const v = await figma.variables.importVariableByKeyAsync('d25723f5b0b3148b0df817697c9eb886deacb5db'); // text/primary
 node.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}}, 'color', v)];
 node.setBoundVariable('paddingLeft', spaceVar);              // числа: padding, itemSpacing, радиусы, height
 await node.setTextStyleIdAsync((await figma.importStyleByKeyAsync(styleKey)).id);
-// мода платформы на корневом фрейме экрана
-const platform = await figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:105:82');
-frame.setExplicitVariableModeForCollection(platform, '105:3' /* Mobile */ ); // '105:4' = Desktop
+text.fills = [/* text/* переменная */];                     // стиль не хранит цвет — ставь всегда
+
+// мода платформы на корневом фрейме экрана — в ДРУГОМ файле id коллекции и мод другие:
+const margin = await figma.variables.importVariableByKeyAsync('e1dcc1756e46853fb50bbbc637733afe520c2322'); // layout/margin
+const platform = await figma.variables.getVariableCollectionByIdAsync(margin.variableCollectionId);
+frame.setExplicitVariableModeForCollection(platform, platform.modes.find(m => m.name === 'Mobile').modeId);
+
+// ФАЙЛ Rielts: локальная коллекция
+// getVariableCollectionByIdAsync('VariableCollectionId:105:82'), Mobile '105:3', Desktop '105:4'
 ```
 
 ## Коллекции

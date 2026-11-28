@@ -1,7 +1,7 @@
 {
   "name": "rielts",
   "description": "Дизайн-система Rielts: правила сборки макетов в Figma, каталог компонентов, токены",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Dariga2208" },
   "keywords": ["figma", "design-system"]
 }

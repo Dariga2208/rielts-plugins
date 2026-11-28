@@ -1,6 +1,6 @@
 ---
 name: rielts-design
-description: "v1.0.0 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency. Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен."
+description: "v1.0.1 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency. Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен."
 ---
 
 # Дизайн-система Rielts — как собирать макеты
@@ -26,12 +26,22 @@ description: "v1.0.0 — Сборка макетов в Figma на дизайн-
 1. **Сначала компоненты системы.** Кнопка, поле, карточка выбора, бейдж, строка списка, шапка — только инстансы из keys.md. Иначе макет разъедется с системой при первом обновлении библиотеки.
 2. **Не детачить инстансы.** Нужного варианта или свойства нет — скажи об этом и предложи ближайший, не рисуй копию.
 3. **Никаких сырых значений.** Цвет — только Theme-переменные (не Primitives, не HEX). Отступы и gap — `space/*`, радиусы — `radius/*`, рамки — `stroke/*`. Текст — только текстовые стили. Причина: тема и платформа переключаются модами, сырые числа не переключатся.
+   **Цвет текста — отдельно.** Текстовый стиль не хранит цвет: новый текстовый слой по умолчанию чёрный HEX. Каждому своему тексту сразу ставь fill на `text/primary` / `text/secondary` / `text/accent` и т. д.
 4. **Платформа — мода, а не отдельные размеры.** На корневом фрейме экрана ставь моду коллекции Platform: Mobile (`105:3`) или Desktop (`105:4`). Высоты контролов, отступ экрана и размеры H1/H2/H3, Body/L, Label/L меняются сами.
 5. **Заголовок экрана — только компонент Heading**, один на экран. Отдельный текстовый слой H1 не используется: Heading держит связку title + subtitle и правильные отступы.
 6. **Одна Primary-кнопка на экран.** Альтернатива — Secondary, текстовое действие — Ghost.
 7. **В одной строке — один размер контролов.** Поле L рядом с кнопкой M — ошибка.
 8. **Иконки только из пака**, outline 1.5, через INSTANCE_SWAP в компонентах. Цвет — fill слоя `icon` на `icon/*`.
 9. **Страница sandbox — архив**, не образец. Образцы экранов — страницы rielts (desktop) и Key screens — Mobile.
+
+## Где ты работаешь — от этого зависит, как брать компоненты
+
+| Файл | Компоненты | Переменные и стили | Мода Platform |
+|---|---|---|---|
+| **Rielts** (fileKey `eqGHSfkpjFV5dH2n0bqiGF`) — сам источник | `figma.getNodeByIdAsync(nodeId)` по node id из keys.md | `getLocalVariablesAsync()` / `getLocalTextStylesAsync()`, поиск по имени | коллекция `VariableCollectionId:105:82`, Mobile `105:3`, Desktop `105:4` |
+| **Любой другой файл** продукта | `importComponentSetByKeyAsync(key)` / `importComponentByKeyAsync(key)` | `importVariableByKeyAsync(key)` / `importStyleByKeyAsync(key)` | коллекцию бери у импортированной переменной Platform (`v.variableCollectionId`), моду — по имени `'Mobile'` / `'Desktop'`: id в чужом файле другие |
+
+В файле Rielts **не импортируй по ключу**: Figma создаст удалённые копии системы внутри её же исходника (`remote: true`) — дубли компонентов и переменных.
 
 ## Каталог: что когда брать
 
@@ -93,6 +103,9 @@ Header Desktop → Header Mobile + Tab bar; ряды карточек → сто
 - `layoutSizingHorizontal='FILL'` ставь только после `appendChild` в auto layout. Ghost-кнопкам в строке — `HUG`.
 - Свойства инстанса ищи по имени до `#`: `Object.keys(inst.componentProperties).find(k => k.split('#')[0] === 'Label')`.
 - После INSTANCE_SWAP иконки заново задай fill её слоя `icon`.
+- Вложенные инстансы меняются через `setProperties` на самом вложенном узле: активный раздел десктопной шапки — `header.findAll(n => n.name === 'nav-item')` → `setProperties({State: 'Active'|'Default'})` по Label; тон бейджа в List item — `trailing.setProperties({Tone: 'Success'})`; Switch — `trailing.setProperties({Value: 'Off'})`.
+- **«Could not find a component property …» или компонент выглядит не так, как в keys.md** (например, у кнопки фиксированная ширина и подпись вылезает) — значит, в файле-источнике есть изменения, а библиотеку не переопубликовали. Не обходи и не детачь: скажи пользователю опубликовать библиотеку (Assets → Libraries → Publish) и обновить её в файле продукта.
+- Проверка перед сдачей (раз за экран): пройди по своим слоям вне инстансов и найди SOLID-заливки/обводки без `boundVariables.color`, TEXT без `textStyleId`, padding/gap/радиусы > 0 без привязки. Список должен быть пустым.
 
 ## Чего в системе нет
 
