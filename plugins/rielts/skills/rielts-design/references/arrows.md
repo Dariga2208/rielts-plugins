@@ -9,7 +9,9 @@
 
 Образец — стрелка, вставленная из FigJam в файл Rielts
 (fileKey `eqGHSfkpjFV5dH2n0bqiGF`) на служебную страницу **_service**.
-Это делается один раз руками:
+Образец уже лежит: CONNECTOR `134:27` на странице _service (ELBOWED,
+без подписи — тип линии и подпись клон получает в коде).
+Если его удалили, вставить заново, один раз руками:
 
 1. Открыть доску FigJam со схемой фичи и выделить любую стрелку.
 2. Скопировать: Cmd+C (на Windows Ctrl+C).
@@ -54,7 +56,15 @@ a.connectorLineType = 'STRAIGHT';
 a.connectorStartStrokeCap = 'NONE';
 a.connectorEndStrokeCap = 'ARROW_LINES';
 a.strokeWeight = 4;
-await figma.loadFontAsync(a.text.fontName);
+// у образца из FigJam без подписи шрифт пустой ({family: ''}) —
+// loadFontAsync на нём падает; задай шрифт подписи явно
+const f = a.text.fontName;
+if (f === figma.mixed || !f.family) {
+  await figma.loadFontAsync({ family: 'Inter', style: 'Medium' });
+  a.text.fontName = { family: 'Inter', style: 'Medium' };
+} else {
+  await figma.loadFontAsync(f);
+}
 a.text.characters = 'нажал «Оплатить»';
 a.name = 'Стрелка · нажал «Оплатить»';
 ```

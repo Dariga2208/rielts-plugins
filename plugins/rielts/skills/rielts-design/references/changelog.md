@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-09
+
+- arrows.md: у стрелки из FigJam без подписи пустой шрифт — подписи клона ставится Inter Medium явно (иначе loadFontAsync падает). Проверено клонированием образца на _service.
+- arrows.md: id образца на _service — 134:27.
+
 ## 1.1.0 — 2026-12-09
 
 - Новый скилл rielts-brainstorm: от идеи к брифу фичи (features/<фича>/brief.md) и блок-схеме экранов в FigJam (references/brief-template.md, references/flow-rules.md).
