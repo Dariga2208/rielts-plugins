@@ -1,7 +1,14 @@
 {
   "name": "rielts",
-  "description": "Дизайн-система Rielts: правила сборки макетов в Figma, каталог компонентов, токены",
-  "version": "1.0.2",
-  "author": { "name": "Dariga2208" },
-  "keywords": ["figma", "design-system"]
+  "description": "Дизайн-система Rielts: брейншторм фичи (бриф и блок-схема в FigJam) и сборка макетов в Figma по ним — каталог компонентов, токены, секции и стрелки",
+  "version": "1.1.0",
+  "author": {
+    "name": "Dariga2208"
+  },
+  "keywords": [
+    "figma",
+    "design-system",
+    "figjam",
+    "brainstorm"
+  ]
 }

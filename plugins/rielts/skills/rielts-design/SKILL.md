@@ -1,6 +1,6 @@
 ---
 name: rielts-design
-description: "v1.0.2 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency. Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен."
+description: "v1.1.0 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency; when laying out a feature flow as a section by a brief and a FigJam diagram (flow, секция, сценарий по брифу). Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен, flow, секция, сценарий по брифу."
 ---
 
 # Дизайн-система Rielts — как собирать макеты
@@ -19,6 +19,7 @@ description: "v1.0.2 — Сборка макетов в Figma на дизайн-
 | [references/icons.md](references/icons.md) | 22 иконки: имена, ключи, где используются | нужна иконка |
 | [references/screens.md](references/screens.md) | каркас экрана, карта 26 экранов (desktop ↔ mobile node id), рецепты | собираешь или адаптируешь экран |
 | [references/product.md](references/product.md) | техзадание и инвентаризация | спорное решение, нужно понять «зачем» |
+| [references/arrows.md](references/arrows.md) | стрелки секции: образец из FigJam, правила, код клонирования | раскладываешь сценарий фичи по схеме |
 | [references/changelog.md](references/changelog.md) | история версий | выпускаешь новую версию |
 
 ## Железные правила
@@ -68,6 +69,7 @@ description: "v1.0.2 — Сборка макетов в Figma на дизайн-
 | Шапка онбординга / тарифа | Onboarding header | Value прогресса по шагу, Right Label «Skip» или «Step N of N» |
 | Навигация разделов на мобилке | Tab bar | Active = раздел экрана |
 | Аватар | Avatar | S в шапке, L в профиле |
+| Заметка к экрану в секции сценария | Note | только рядом с экраном, не внутри |
 
 ## Размеры
 
@@ -121,3 +123,55 @@ Header Desktop → Header Mobile + Tab bar; ряды карточек → сто
 2. Ключи — keys.md, токены — tokens.md, иконки — icons.md.
 3. Сборка инстансами, с модой Platform на корневом фрейме.
 4. Скриншот и сверка с правилами перед сдачей: нет сырых HEX и чисел, нет детачей, одна Primary, текст не обрезан, высота экрана растёт под контент.
+
+## Раскладка макетов: секция, дорожки, стрелки
+
+Перед сборкой прочитай features/<фича>/brief.md и схему в FigJam
+по ссылке из брифа (get_figjam). Экраны, коды, подписи и переходы
+бери оттуда. Нет брифа или схемы — попроси запустить rielts-brainstorm,
+по одному названию фичи не собирай.
+
+1. Одна фича — одна секция: «<Раздел> — сценарии».
+2. Шапка секции: Heading, x 100, y 40, под ней строка описания.
+3. Дорожки сверху вниз по пути пользователя. Одна рамка схемы —
+   одна дорожка. Внутри дорожки экраны слева направо по шагам.
+4. Ветка — свой ряд под экраном, где она начинается; первый экран
+   ветки в следующей колонке.
+5. Следующая дорожка начинается под последним экраном предыдущей,
+   ряд сдвинут вправо.
+6. Заголовок дорожки: Heading Size=L, «<буква> · <название>»,
+   на 190 px выше экранов, шириной с экран.
+7. Подпись экрана: Heading Size=M, «<код> · <название>» и
+   «Когда: <действие пользователя>». Низ на 18 px над экраном.
+8. Заметка: компонент уведомления системы, под экраном, отступ 32,
+   ширина 320. Что важно и почему. Вопросы на экраны не писать.
+9. Две темы: тёмная слева, светлая справа — клон тёмной с модой
+   Light. Одна тема: заметки справа от экрана.
+10. Телефон 375 × 812, шаг колонок 1100. Десктоп 1440 × 1024,
+    шаг 3400. Шаг рядов: самый высокий экран + 600.
+11. Имя фрейма: «<Раздел> / <код> · <название> · <тема>».
+12. Стрелки — только клоны стрелки из FigJam, references/arrows.md.
+    Каждый переход схемы — одна стрелка с подписью действия.
+13. Данные сквозные на всех экранах. Плейсхолдеры — ошибка.
+14. Добавил или удалил экран — перенумеруй коды по пути без дыр,
+    поправь подписи, «Когда:» и стрелки.
+15. Перед сдачей снимок секции: стрелки не идут через экраны,
+    подписи не наезжают, каждый узел схемы есть в секции.
+
+### Как это ложится на Rielts
+
+- **Heading без Size.** У Heading в Rielts нет варианта Size: размер
+  заголовка задаёт мода Platform. «Size=L» = инстанс Heading
+  Align=Left, Show Subtitle=false, мода Platform **Desktop** на инстансе
+  (H1 52). «Size=M» = Heading Align=Left с Subtitle «Когда: …», мода
+  Platform **Mobile** (H1 32). Шапка секции — Heading Align=Left,
+  Desktop, Subtitle = строка описания.
+- **Заметка — компонент Note** (страница Note, key в keys.md): Title —
+  тип (Правило, Лимит, Поведение), Text — что важно и почему.
+- **Тема одна (Light)** → правило 9 «одна тема»: заметки встают справа
+  от экрана, отступ 32, ширина 320, стопкой с шагом 12. Светлых копий нет.
+- **Рабочая ширина колонки**: шаг колонок 1100 (телефон) и 3400
+  (десктоп) сохраняется — промежуток нужен под заметки и подпись стрелки.
+- Имя фрейма: «<Раздел> / <код> · <название> · светлая».
+- Стрелка: цвет `accent/strong`, образец — на странице **_service**
+  файла Rielts.

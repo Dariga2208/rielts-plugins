@@ -1,12 +1,14 @@
 {
   "name": "rielts-plugins",
   "description": "Мои плагины для дизайна в Figma",
-  "owner": { "name": "Dariga2208" },
+  "owner": {
+    "name": "Dariga2208"
+  },
   "plugins": [
     {
       "name": "rielts",
       "source": "./plugins/rielts",
-      "description": "Дизайн-система Rielts: правила сборки макетов в Figma, каталог компонентов, токены"
+      "description": "Дизайн-система Rielts: брейншторм фичи (бриф и блок-схема в FigJam) и сборка макетов в Figma по ним — каталог компонентов, токены, секции и стрелки"
     }
   ]
 }

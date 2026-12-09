@@ -288,3 +288,17 @@ node `112:12` · key `856fa668f86864eaf0e80172c9f1987d6345a919` · COMPONENT_SET
 | Right Label | TEXT | Skip |
 
 Вложенный `progress` (Progress bar Accent S, exposed): шаг через `setProperties({Value:'40'})` на вложенном инстансе.
+
+## Note
+
+Страница **Note** · node `132:6` · key `78f7ad9f8628226ad61c05b63b61706652a34645` · COMPONENT
+
+| Свойство | Тип | По умолчанию |
+|---|---|---|
+| Title | TEXT | Правило |
+| Show Title | BOOLEAN | true |
+| Text | TEXT | Что на экране важно и почему: правило, лимит, поведение. |
+
+Ширина 320 (FIXED), высота по тексту. Fill surface/highlight, radius/lg, padding space/16, gap space/4. Слои: `title` (Caption, text/secondary), `text` (Body/S, text/primary).
+
+Только для секций сценариев: заметка к экрану рядом с ним, не внутри экрана. Открытые вопросы сюда не пишут — они остаются в брифе.
