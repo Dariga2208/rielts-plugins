@@ -52,11 +52,29 @@ root.primaryAxisSizingMode = 'FIXED'; root.resize(375, 812); root.overflowDirect
 | Home | `53:435` | `119:427` | Header Member · Tab Home | Heading Left · карточка surface/selected + Button Primary M · Stat card ×3 · карточка List item Chevron |
 | Practice | `58:848` | `119:564` | Header Member · Tab Practice | Heading · Choice card ×3 · Primary L + Arrow Right |
 | Ielts reading | `58:917` | `119:659` | своя панель: Ghost «Exit» + Time / Clock + H2 text/accent | Chip-инструменты · пассаж · вопросы с Chip · Question number · Primary L |
-| Results reading | `58:1082` | `120:659` | Header Member · Tab Progress | Stat card · List item Badge · совет surface/highlight · Status icon S · Primary + Secondary |
+| Results reading | `58:1082` | `120:659` | Header Member · Tab Practice | Stat card · List item Badge · совет surface/highlight · Status icon S · Primary + Secondary |
 | Your skills | `53:565` | `120:809` | Header Member · Tab Progress | карточки навыков* surface/skill-* · график* · рекомендация + Primary M |
 | Recent results | `53:704` | `120:914` | Header Member · Tab Progress | List item Chevron · карточка + H2 text/accent + Primary L |
 | Profile | `59:1199` | `121:876` | Header Member · Tab Profile | Avatar L · Badge · Stat card · Progress Strong M · Badge Accent/Neutral · List item |
 | Settings | `61:1443` | `121:1051` | Header Member · Tab Profile | Input M (селекты) · List item Switch · List item Badge · Log out (List item, title text/error) · Primary L |
+
+## Разделы Tab bar на мобилке (Key screens — Mobile)
+
+Каждый раздел Tab bar — свой ряд, минимум 6 экранов, слева направо по пути пользователя, стрелки с действием между соседями. Первый экран ряда — вход из Tab bar. Экраны только с mobile node — мобильные, десктопной пары пока нет.
+
+| Ряд (y) | Экраны → mobile node |
+|---|---|
+| A · Home (2000) | Home `119:427` → Today’s plan `163:1330` → Writing task `163:1492` → Essay sent `164:1439` → Streak `164:1599` → Daily reminder `164:1774` |
+| B · Practice (3000) | Practice `165:1657` → Reading practice `119:564` → Ielts reading `119:659` → Ready to submit `165:1821` (без Tab bar, режим теста) → Results reading `120:659` → Retry mistakes `165:1963` |
+| C · My plan (4000) | My plan `166:1825` → Change plan `166:2075` → Plan updated `166:2259` → Exam timeline `167:2104` → Book mock exam `167:2306` → Mock booked `167:2450` |
+| D · Progress (5000) | Your skills `120:809` → Reading skill `168:2323` → Recent results `120:914` → Result details `168:2523` → Band goal `168:2715` → Weekly report `168:2907` |
+| E · Profile (6000) | Profile `121:876` → Settings `121:1051` → Rielts Plus `169:2655` → Billing plan `169:2814` → Plan changed `169:2922`; ветка (7000): Profile → Edit profile `169:3042` |
+
+Колонки x: −1081 · −416 · 239 · 909 · 1557 · 2214. Заметка (Note) под экраном (y + 836); у первой колонки — слева (x − 352).
+
+Сквозные данные (не менять по одному экрану): Dari Z., сегодня Fri, 23 Oct; экзамен Wed, 16 Dec — 54 days; band 6.5, цель 7.0 (Listening 7.0 · Reading 6.5 · Writing 6.0 · Speaking 6.0); серия 12 days, лучшая 21; цель дня 30 min, сделано 20; неделя 4 h 10 min всего, 2 h 20 min по плану; Rielts Plus trial — 4 days left, оплата 27 Oct; Yearly 7990 ₸ / month (95880 ₸ в год), Monthly 9990 ₸.
+
+Рецепты новых экранов: итог действия (Essay sent, Plan updated, Mock booked, Plan changed) — Status icon L по центру · Heading Center · карточка List item · Primary L (+ Secondary / Ghost). Выбор времени / даты / тарифа — Choice card стеком, у одного Selected + Meta. Дни недели — Chip в ряд с переносом (Selected = день учёбы / выполнен). Разбор по критериям и типам вопросов — List item Trailing=Badge с оценкой.
 
 \* локальные элементы (не в системе, см. «Чего нет в системе» в SKILL.md) — собираются фреймами на токенах.
 
