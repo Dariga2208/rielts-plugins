@@ -1,6 +1,6 @@
 ---
 name: rielts-design
-description: "v1.2.0 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency; when laying out a feature flow as a section by a brief and a FigJam diagram (flow, секция, сценарий по брифу). Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен, flow, секция, сценарий по брифу."
+description: "v1.3.0 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency; flow to design: when laying out a feature as two sections, mobile and web, from a brief and a FigJam flowchart (flow to design, мобайл и веб, по брифу и схеме). Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен, flow to design, мобайл и веб, по брифу и схеме, секция, сценарий по брифу."
 ---
 
 # Дизайн-система Rielts — как собирать макеты
@@ -124,14 +124,15 @@ Header Desktop → Header Mobile + Tab bar; ряды карточек → сто
 3. Сборка инстансами, с модой Platform на корневом фрейме.
 4. Скриншот и сверка с правилами перед сдачей: нет сырых HEX и чисел, нет детачей, одна Primary, текст не обрезан, высота экрана растёт под контент.
 
-## Раскладка макетов: секция, дорожки, стрелки
+## Flow to design: секции, дорожки, стрелки
 
 Перед сборкой прочитай features/<фича>/brief.md и схему в FigJam
 по ссылке из брифа (get_figjam). Экраны, коды, подписи и переходы
-бери оттуда. Нет брифа или схемы — попроси запустить rielts-brainstorm,
+бери оттуда. Нет брифа или схемы — попроси запустить idea-to-flow,
 по одному названию фичи не собирай.
 
-1. Одна фича — одна секция: «<Раздел> — сценарии».
+1. Одна фича — две секции: «<Фича> — мобайл» и
+   «<Фича> — веб». В обеих одни коды, дорожки и стрелки.
 2. Шапка секции: Heading, x 100, y 40, под ней строка описания.
 3. Дорожки сверху вниз по пути пользователя. Одна рамка схемы —
    одна дорожка. Внутри дорожки экраны слева направо по шагам.
@@ -147,31 +148,42 @@ Header Desktop → Header Mobile + Tab bar; ряды карточек → сто
    ширина 320. Что важно и почему. Вопросы на экраны не писать.
 9. Две темы: тёмная слева, светлая справа — клон тёмной с модой
    Light. Одна тема: заметки справа от экрана.
-10. Телефон 375 × 812, шаг колонок 1100. Десктоп 1440 × 1024,
+10. Мобайл 375 × 812, шаг колонок 1100. Веб 1440 × 1024,
     шаг 3400. Шаг рядов: самый высокий экран + 600.
 11. Имя фрейма: «<Раздел> / <код> · <название> · <тема>».
 12. Стрелки — только клоны стрелки из FigJam, references/arrows.md.
     Каждый переход схемы — одна стрелка с подписью действия.
-13. Данные сквозные на всех экранах. Плейсхолдеры — ошибка.
+13. Данные сквозные на всех экранах. Заглушки — ошибка.
 14. Добавил или удалил экран — перенумеруй коды по пути без дыр,
     поправь подписи, «Когда:» и стрелки.
-15. Перед сдачей снимок секции: стрелки не идут через экраны,
+15. Перед сдачей снимок каждой секции: стрелки не идут через экраны,
     подписи не наезжают, каждый узел схемы есть в секции.
 
 ### Как это ложится на Rielts
 
+- **Названия секций — по-английски**, как язык интерфейса:
+  «<Feature> — mobile» и «<Feature> — web» (например, «Reminders — mobile»).
+- **Мобайл и веб — моды Platform.** Секция mobile: экраны 375 × 812,
+  мода Platform **Mobile**, шаг колонок 1100. Секция web: экраны
+  1440 × 1024, мода Platform **Desktop**, шаг колонок 3400. Каркас и
+  адаптация — по разделу «Сборка экрана» и screens.md (на вебе Header
+  Desktop без Tab bar). Секции стоят рядом на одной странице фичи,
+  web правее mobile, с промежутком не меньше 1000.
 - **Heading без Size.** У Heading в Rielts нет варианта Size: размер
   заголовка задаёт мода Platform. «Size=L» = инстанс Heading
   Align=Left, Show Subtitle=false, мода Platform **Desktop** на инстансе
   (H1 52). «Size=M» = Heading Align=Left с Subtitle «Когда: …», мода
   Platform **Mobile** (H1 32). Шапка секции — Heading Align=Left,
-  Desktop, Subtitle = строка описания.
+  Desktop, Subtitle = строка описания. Так в обеих секциях.
 - **Заметка — компонент Note** (страница Note, key в keys.md): Title —
   тип (Правило, Лимит, Поведение), Text — что важно и почему.
 - **Тема одна (Light)** → правило 9 «одна тема»: заметки встают справа
   от экрана, отступ 32, ширина 320, стопкой с шагом 12. Светлых копий нет.
-- **Рабочая ширина колонки**: шаг колонок 1100 (телефон) и 3400
-  (десктоп) сохраняется — промежуток нужен под заметки и подпись стрелки.
+- **Рабочая ширина колонки**: шаг колонок 1100 (мобайл) и 3400
+  (веб) сохраняется — промежуток нужен под заметки и подпись стрелки.
 - Имя фрейма: «<Раздел> / <код> · <название> · светлая».
+- Экран, который в брифе есть только на одной платформе, ставится
+  только в её секцию; место в другой секции остаётся пустым, коды
+  не сдвигаются.
 - Стрелка: цвет `accent/strong`, образец — на странице **_service**
   файла Rielts.

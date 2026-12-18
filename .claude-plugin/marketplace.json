@@ -8,7 +8,7 @@
     {
       "name": "rielts",
       "source": "./plugins/rielts",
-      "description": "Дизайн-система Rielts: брейншторм фичи (бриф и блок-схема в FigJam) и сборка макетов в Figma по ним — каталог компонентов, токены, секции и стрелки"
+      "description": "Rielts от идеи до макета: product-brainstorming, grilling, idea-to-flow (бриф и блок-схема в FigJam) и rielts-design (flow to design — секции мобайл и веб в Figma на дизайн-системе Rielts)"
     }
   ]
 }

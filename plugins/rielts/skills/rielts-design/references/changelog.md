@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 2026-12-19
+
+Четыре скилла от идеи до макета.
+
+- Добавлены готовые скиллы без изменений, вместе с LICENSE: product-brainstorming (Anthropic, knowledge-work-plugins, Apache 2.0) и grilling (Matt Pocock, mattpocock/skills, MIT).
+- rielts-brainstorm стал idea-to-flow: не проводит брейншторм, а превращает решения после product-brainstorming и grilling в brief.md и блок-схему в FigJam. В шаблоне брифа — раздел «Решения» и колонка «Платформы»; у мобайла и веба общие коды.
+- rielts-design научился flow to design: одна фича — две секции, «<Feature> — mobile» (375 × 812, мода Mobile) и «<Feature> — web» (1440 × 1024, мода Desktop), с одними кодами, дорожками и стрелками.
+- В description rielts-design добавлены flow to design, мобайл и веб, по брифу и схеме.
+
 ## 1.2.0 — 2026-12-11
 
 - Key screens — Mobile: разделы Tab bar раскрыты — по 6 экранов на Home, Practice, My plan, Progress, Profile (+22 экрана, всего 48). Каждый раздел — свой ряд с заголовком, стрелками и заметками.
