@@ -1,6 +1,6 @@
 ---
 name: rielts-design
-description: "v1.3.0 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency; flow to design: when laying out a feature as two sections, mobile and web, from a brief and a FigJam flowchart (flow to design, мобайл и веб, по брифу и схеме). Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен, flow to design, мобайл и веб, по брифу и схеме, секция, сценарий по брифу."
+description: "v1.3.1 — Сборка макетов в Figma на дизайн-системе Rielts (приложение подготовки к IELTS): каталог компонентов с ключами, токены Theme/Scale/Platform, текстовые стили, иконки, размеры Mobile/Desktop, правила консистентности. Use when building or editing any Rielts screen, form, onboarding step, test/quiz screen, results, profile, settings, modal or mobile/desktop layout in the Rielts Figma file or a file that uses the Rielts library; when choosing a component, color, spacing, radius, text style, icon or size; when adapting a desktop screen to mobile (375) or back; when reviewing a mockup for consistency; flow to design: when laying out a feature as two sections, mobile and web, from a brief and a FigJam flowchart (flow to design, мобайл и веб, по брифу и схеме). Триггеры: Rielts, IELTS, собери экран, сделай мобильную версию, макет, дизайн-система, компонент, токен, flow to design, мобайл и веб, по брифу и схеме, секция, сценарий по брифу."
 ---
 
 # Дизайн-система Rielts — как собирать макеты
@@ -182,6 +182,11 @@ Header Desktop → Header Mobile + Tab bar; ряды карточек → сто
 - **Рабочая ширина колонки**: шаг колонок 1100 (мобайл) и 3400
   (веб) сохраняется — промежуток нужен под заметки и подпись стрелки.
 - Имя фрейма: «<Раздел> / <код> · <название> · светлая».
+- **Независимые дорожки — с первой колонки.** Правило 5 (лесенка) —
+  для дорожек, которые идут друг за другом и связаны стрелкой вниз.
+  Если у дорожки на схеме своя точка входа (овал) и стрелки из
+  предыдущей дорожки нет, её ряд начинается с колонки 0. Ветка из
+  экрана (как Б1 из А5) по-прежнему стоит по правилу 4.
 - Экран, который в брифе есть только на одной платформе, ставится
   только в её секцию; место в другой секции остаётся пустым, коды
   не сдвигаются.
